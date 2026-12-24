@@ -119,9 +119,10 @@
     font-family:'Gaegu',cursive;font-weight:700;font-size:27px;line-height:1;box-shadow:0 6px 0 #b85a66, 0 12px 22px #9a5f6640;transition:transform .12s,box-shadow .12s}
   .start .go:active{transform:translateY(4px);box-shadow:0 2px 0 #b85a66, 0 6px 12px #9a5f6640}
   .start .go:focus-visible{outline:3px solid #7a5544;outline-offset:3px}
-  .start .credit{margin-top:auto;padding-top:26px;text-align:center;font-family:'Cutive Mono',monospace;font-size:14px}
-  .start .credit a{color:inherit;text-underline-offset:3px;padding:6px 2px}
-  .start .credit a:focus-visible{outline:3px solid #7a5544;outline-offset:2px}
+  .start .credit{margin-top:auto;padding-top:22px;text-align:center;font-family:'Cutive Mono',monospace;font-size:11px;letter-spacing:.14em;color:#7a55448c;font-weight:400}
+  .start .credit a{color:inherit;text-decoration:none;padding:4px 1px}
+  .start .credit a:hover{text-decoration:underline;text-underline-offset:3px}
+  .start .credit a:focus-visible{outline:2px solid #7a554466;outline-offset:2px}
   .below{position:relative;height:54px;margin:4px 4px 0}
   .below svg{position:absolute;overflow:visible}
   /* phones: keep the start button and credit on screen above the browser bar */
@@ -149,11 +150,12 @@
     .below{height:28px}
     .below svg{width:48px;height:28px}
     .start .go{margin-top:2px;min-height:44px;font-size:24px;padding:8px 30px}
-    .start .credit{margin-top:0;padding-top:6px;font-size:13px}
+    .start .credit{margin-top:0;padding-top:6px}
   }
   /* sent card: hide nothing extra, footer sits below the first screen */
-  .view-credit{display:none;text-align:center;font-family:'Cutive Mono',monospace;font-size:14px;color:#7a5544;padding:28px 16px calc(32px + env(safe-area-inset-bottom))}
-  .view-credit a{color:inherit;text-underline-offset:3px;padding:6px 2px}
+  .view-credit{display:none;text-align:center;font-family:'Cutive Mono',monospace;font-size:11px;letter-spacing:.14em;color:#7a55448c;font-weight:400;padding:16px 16px calc(20px + env(safe-area-inset-bottom))}
+  .view-credit a{color:inherit;text-decoration:none;padding:4px 1px}
+  .view-credit a:hover{text-decoration:underline;text-underline-offset:3px}
   body.sent .view-credit{display:block}
   body.sent{overflow-y:auto}
   body.sent .app{height:auto;min-height:100dvh;min-height:100svh}
@@ -182,7 +184,7 @@
     .step h2{font-size:40px}
     .step p{font-size:16px}
     .start .go{margin-top:22px;font-size:31px;min-width:260px;min-height:60px}
-    .start .credit{font-size:16px;padding-top:22px}
+    .start .credit{padding-top:18px}
     .below{height:52px}
   }
   @media (min-width:700px) and (max-height:940px){
@@ -332,7 +334,7 @@
   html.start-short .below{height:28px}
   html.start-short .below svg{width:48px;height:28px}
   html.start-short .start .go{margin-top:2px;min-height:44px;font-size:24px;padding:8px 30px}
-  html.start-short .start .credit{margin-top:0;padding-top:14px;font-size:13px}
+  html.start-short .start .credit{margin-top:0;padding-top:12px}
 
   /* v11: larger start-screen illustrations */
   .step{grid-template-columns:1fr 136px;gap:12px}
@@ -386,6 +388,7 @@
     <div class="stage-scroll" id="stageScroll">
       <svg id="card" viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" aria-label="Your Christmas card"></svg>
     </div>
+    <p class="credit view-credit" id="viewCredit">designed by <a href="http://instagram.com/chillinestudio" target="_blank" rel="noopener">chilline studio</a></p>
   </main>
 
   <section class="panel" id="panel">
@@ -442,7 +445,7 @@
       <svg style="right:6%;top:6px" width="74" height="44" viewBox="0 0 74 44" id="artBow"></svg>
     </div>
     <button class="go" id="startBtn">Decorate now</button>
-   
+    <p class="credit">designed by <a href="http://instagram.com/chillinestudio" target="_blank" rel="noopener">chilline studio</a></p>
   </div>
 </div>
 
@@ -468,7 +471,7 @@ en: {
   steps:[['Decorate','Hang little ornaments, tuck gifts under the tree, and make it your own.'],
          ['Send','Send your card with a link or a picture, ready to be opened.'],
          ['Bless','Inside each gift, a little surprise and a warm wish to keep.']],
-  startBtn:'Decorate now', continueBtn:'Continue your card',
+  startBtn:'Decorate now', continueBtn:'Continue your card', credit:'designed by {studio}',
   tabs:['Tree','Decorate','Gifts','Message'],
   paper:'Paper', themes:['Snow','Midnight','Pine','Berry','Blush'], treeStyle:'Tree style', trees:['Classic','Garland','Swirl'],
   snowfall:'Snowfall', off:'Off', on:'On',
@@ -504,7 +507,7 @@ en: {
   steps:[['裝飾','掛上小吊飾，在樹下擺好禮物，做出專屬卡片。'],
          ['寄出','用連結或圖片寄出卡片，讓對方打開來看看。'],
          ['祝福','每份禮物裡，都有小驚喜和溫暖的祝福。']],
-  startBtn:'開始裝飾', continueBtn:'繼續你的卡片', credit:'由 {studio} 設計',
+  startBtn:'開始裝飾', continueBtn:'繼續你的卡片', credit:'{studio}',
   tabs:['聖誕樹','裝飾','禮物','訊息'],
   paper:'卡片紙色', themes:['雪白','午夜藍','松綠','莓紅','粉紅'], treeStyle:'聖誕樹樣式', trees:['經典','花環','螺旋'],
   snowfall:'飄雪', off:'關', on:'開',
@@ -540,7 +543,7 @@ ja: {
   steps:[['飾る','小さなオーナメントをかけて、ツリーの下にギフトを置いて、自分だけのカードに。'],
          ['送る','リンクか画像でカードを届けて、開けてもらおう。'],
          ['祝福','どのギフトにも、小さなサプライズとあたたかい願いが隠れています。']],
-  startBtn:'飾りはじめる', continueBtn:'カードの続きをつくる', credit:'デザイン：{studio}',
+  startBtn:'飾りはじめる', continueBtn:'カードの続きをつくる', credit:'{studio}',
   tabs:['ツリー','飾る','ギフト','メッセージ'],
   paper:'紙の色', themes:['スノー','ミッドナイト','パイン','ベリー','ブラッシュ'], treeStyle:'ツリーの種類', trees:['クラシック','ガーランド','スワール'],
   snowfall:'雪', off:'オフ', on:'オン',
@@ -576,7 +579,7 @@ ko: {
   steps:[['꾸미기','작은 오너먼트를 걸고, 트리 아래에 선물을 두고, 나만의 카드로 만들어 보세요.'],
          ['보내기','링크나 그림으로 카드를 보내면, 받는 사람이 열어 볼 수 있어요.'],
          ['축복','선물마다 작은 깜짝 선물과 간직하고 싶은 따뜻한 마음이 담겨 있어요.']],
-  startBtn:'꾸미기 시작', continueBtn:'카드 이어서 만들기', credit:'{studio} 디자인',
+  startBtn:'꾸미기 시작', continueBtn:'카드 이어서 만들기', credit:'{studio}',
   tabs:['트리','꾸미기','선물','메시지'],
   paper:'종이 색', themes:['스노우','미드나이트','파인','베리','블러시'], treeStyle:'트리 스타일', trees:['클래식','가랜드','스월'],
   snowfall:'눈 내리기', off:'끄기', on:'켜기',
@@ -1465,8 +1468,8 @@ function applyLang(rerender=true){
     el.querySelector('p').textContent = p;
   });
   $('startBtn').textContent = t('startBtn');
-  document.querySelector('.start .credit').innerHTML = esc(t('credit')).replace('{studio}', '<a href="http://instagram.com/chillinestudio" target="_blank" rel="noopener">Chilline Studio</a>');
-  $('viewCredit').innerHTML = esc(t('credit')).replace('{studio}', '<a href="http://instagram.com/chillinestudio" target="_blank" rel="noopener">Chilline Studio</a>');
+  document.querySelector('.start .credit').innerHTML = esc(t('credit')).replace('{studio}', '<a href="http://instagram.com/chillinestudio" target="_blank" rel="noopener">chilline studio</a>');
+  $('viewCredit').innerHTML = esc(t('credit')).replace('{studio}', '<a href="http://instagram.com/chillinestudio" target="_blank" rel="noopener">chilline studio</a>');
   $('viewer').querySelector('p strong').textContent = t('viewerHint');
   $('vSave').textContent = t('savePng');
   $('vMake').textContent = t('makeOwn');
