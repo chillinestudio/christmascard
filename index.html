@@ -116,6 +116,47 @@
   .start .credit a:focus-visible{outline:3px solid #7a5544;outline-offset:2px}
   .below{position:relative;height:54px;margin:4px 4px 0}
   .below svg{position:absolute;overflow:visible}
+  /* phones: keep the start button and credit on screen above the browser bar */
+  @media (max-width:699px){
+    .start{bottom:auto;height:100vh;height:100svh}
+    .start-inner{min-height:100%;padding:calc(12px + env(safe-area-inset-top)) 22px calc(10px + env(safe-area-inset-bottom))}
+    .start-tag{font-size:25px;margin:10px 6px 12px 0}
+    .paper{padding:24px 26px 20px}
+    .step + .step{margin-top:12px}
+    .step .art{width:84%;margin-left:auto;margin-right:auto}
+    .below{height:40px;margin-top:0}
+    .below svg{width:64px;height:38px}
+    .start .go{margin-top:8px;min-height:50px}
+    .start .credit{margin-top:0;padding-top:12px}
+  }
+  @media (max-width:699px) and (max-height:700px){
+    .start-inner{padding-top:calc(6px + env(safe-area-inset-top));padding-bottom:6px}
+    .start-top .brand{font-size:16px}
+    .start-tag{font-size:21px;margin:4px 6px 6px 0}
+    .paper{padding:14px 24px 12px}
+    .step + .step{margin-top:4px}
+    .step .art{width:62%}
+    .step h2{font-size:25px;margin-bottom:3px}
+    .step p{font-size:12px;line-height:1.35}
+    .below{height:28px}
+    .below svg{width:48px;height:28px}
+    .start .go{margin-top:2px;min-height:44px;font-size:24px;padding:8px 30px}
+    .start .credit{margin-top:0;padding-top:6px;font-size:13px}
+  }
+  /* sent card: hide nothing extra, footer sits below the first screen */
+  .view-credit{display:none;text-align:center;font-family:'Cutive Mono',monospace;font-size:14px;color:#7a5544;padding:28px 16px calc(32px + env(safe-area-inset-bottom))}
+  .view-credit a{color:inherit;text-underline-offset:3px;padding:6px 2px}
+  body.sent .view-credit{display:block}
+  body.sent{overflow-y:auto}
+  body.sent .app{height:auto;min-height:100dvh;min-height:100svh}
+  body.sent .stage{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:8px 12px 0}
+  body.sent .stage-scroll{position:relative;inset:auto;width:100%;height:auto;padding:0;overflow:visible;container-type:normal}
+  body.sent .stage{container-type:normal}
+  body.sent .stage{min-height:calc(100svh - 46px)}
+  body.sent #card{width:min(100%, 420px)}
+  body.sent .view-credit{padding:28px 16px calc(150px + env(safe-area-inset-bottom))}
+  body.sent .viewer{position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:1040px}
+  body.sent .app{padding-bottom:0}
   h1 .home{font:inherit;color:inherit;padding:2px 0}
   @media(min-width:700px){
     .start-inner{max-width:600px;padding-top:26px}
@@ -131,6 +172,17 @@
     .start .go{margin-top:22px;font-size:31px;min-width:260px;min-height:60px}
     .start .credit{font-size:16px;padding-top:22px}
     .below{height:52px}
+  }
+  @media (min-width:700px) and (max-height:940px){
+    .start-inner{padding-top:14px;padding-bottom:10px}
+    .start-tag{font-size:30px;margin:8px 24px 10px 0}
+    .paper{padding:18px 50px 14px}
+    .step + .step{margin-top:8px}
+    .step .art{width:68%;margin-left:auto;margin-right:auto}
+    .below{height:36px;margin-top:0}
+    .below svg{width:58px;height:34px}
+    .start .go{margin-top:6px}
+    .start .credit{margin-top:0;padding-top:10px}
   }
   /* ---------- editor UI matched to the starting screen ---------- */
   :root{--ui-brown:#7a5544;--ui-rose:#d9757f;--ui-rose-dark:#b85a66;--ui-paper:#fdf8ee;--ui-line:#7a554455;
@@ -233,6 +285,7 @@
     <div class="stage-scroll" id="stageScroll">
       <svg id="card" viewBox="0 0 400 580" xmlns="http://www.w3.org/2000/svg" aria-label="Your Christmas card"></svg>
     </div>
+    <p class="credit view-credit" id="viewCredit">Designed by <a href="http://instagram.com/chillinestudio" target="_blank" rel="noopener">Chilline Studio</a></p>
   </main>
 
   <section class="panel" id="panel">
@@ -1136,8 +1189,6 @@ function shareSheet(){
       ${navigator.share&&online?`<button class="btn main" id="sNative">${t('shareLinkBtn')}</button>`:''}
       <button class="btn ${navigator.share&&online?'':'main'}" id="sCopy">${t('copyLink')}</button>
       ${online?`<a class="btn" style="text-decoration:none;color:inherit" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg+' '+link)}">${t('whatsapp')}</a>`:''}
-      <button class="btn" id="sImg" disabled>${t('preparing')}</button>
-      <button class="btn" id="sSave">${t('savePng')}</button>
       <button class="btn" id="sClose" style="border:0">${t('close')}</button>
     </div>`);
   $('sClose').onclick=closeSheet;
@@ -1152,17 +1203,7 @@ function shareSheet(){
       copiedTimer=setTimeout(()=>{ if(btn.isConnected){ btn.classList.remove('copied'); btn.textContent=t('copyLink'); } }, 2200);
     } else toast(t('copyFallback'));
   };
-  $('sSave').onclick=savePNG;
   if($('sNative')) $('sNative').onclick=()=>navigator.share({title:t('shareNativeTitle'),text:msg,url:link}).catch(()=>{});
-  // build the file ahead of the tap: share() must run directly from a user gesture
-  const btn=$('sImg');
-  makePNG().then(blob=>{
-    const file=new File([blob],'christmas-card.png',{type:'image/png'});
-    if(navigator.canShare?.({files:[file]})){
-      btn.disabled=false; btn.textContent=t('shareImage');
-      btn.onclick=()=>navigator.share({files:[file],title:t('defH')}).catch(()=>{});
-    } else btn.remove();
-  }).catch(()=>btn.remove());
 }
 $('shareBtn').onclick=()=>{
   if(viewing){ shareSheet(); return; }
@@ -1237,6 +1278,7 @@ function applyLang(rerender=true){
   });
   $('startBtn').textContent = draftAtLoad ? t('continueBtn') : t('startBtn');
   document.querySelector('.start .credit').innerHTML = esc(t('credit')).replace('{studio}', '<a href="http://instagram.com/chillinestudio" target="_blank" rel="noopener">Chilline Studio</a>');
+  $('viewCredit').innerHTML = esc(t('credit')).replace('{studio}', '<a href="http://instagram.com/chillinestudio" target="_blank" rel="noopener">Chilline Studio</a>');
   $('viewer').querySelector('p strong').textContent = t('viewerHint');
   $('vSave').textContent = t('savePng');
   $('vMake').textContent = t('makeOwn');
@@ -1306,6 +1348,8 @@ function start(){
   applyLang(false);
   opened.clear(); selected=-1; closeSheet();
   $('app').classList.toggle('editing',!viewing);
+  document.body.classList.toggle('sent', viewing);
+  $('shareBtn').hidden = viewing;
   $('panel').hidden=viewing;
   $('viewer').hidden=!viewing;
   $('shareLabel').textContent=viewing?t('passItOn'):t('sendCard');
