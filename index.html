@@ -34,7 +34,7 @@
   .pill{background:var(--red);color:#fff;border-radius:99px;padding:9px 18px;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:7px}
   .pill .sendicon{width:16px;height:16px;flex:none;display:block;transform:translateY(.5px)}
   .stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 12px 8px;container-type:size}
-  #card{aspect-ratio:400/580;display:block;border-radius:14px;box-shadow:0 18px 40px #8a5a5a33;touch-action:none;user-select:none;-webkit-user-select:none}
+  #card{aspect-ratio:4/5;display:block;border-radius:14px;box-shadow:0 18px 40px #8a5a5a33;touch-action:none;user-select:none;-webkit-user-select:none}
   .panel{background:var(--paper);border-radius:22px 22px 0 0;padding-bottom:env(safe-area-inset-bottom);display:flex;flex-direction:column;height:min(264px,40dvh)}
   .tabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);padding:0 8px}
   .tabs button{padding:12px 0 10px;font-size:14px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent}
@@ -287,7 +287,7 @@
   .stage-scroll{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 12px 8px;
     overflow:hidden;container-type:size}
   .app.editing .stage-scroll.zoomed{overflow:auto;align-items:safe center;justify-content:safe center;overscroll-behavior:contain}
-  #card{width:calc(var(--zoom,1) * min(100cqw, 100cqh * 400 / 580));flex:none}
+  #card{width:calc(var(--zoom,1) * min(100cqw, 100cqh * 4 / 5));flex:none}
   .zoombar{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:99px;flex:none;
     background:#fdf8ee;border:1.5px solid #7a554440;box-shadow:0 2px 0 #7a55442b}
   .zoombar button{width:28px;height:26px;border-radius:99px;display:flex;align-items:center;justify-content:center;
@@ -333,6 +333,46 @@
   html.start-short .below svg{width:48px;height:28px}
   html.start-short .start .go{margin-top:2px;min-height:44px;font-size:24px;padding:8px 30px}
   html.start-short .start .credit{margin-top:0;padding-top:14px;font-size:13px}
+
+  /* v11: larger start-screen illustrations */
+  .step{grid-template-columns:1fr 136px;gap:12px}
+  .step.flip{grid-template-columns:136px 1fr}
+  .step .art{width:100%;margin-left:0;margin-right:0}
+  @media (max-width:699px){
+    .step .art{width:100%}
+  }
+  @media (max-width:699px) and (max-height:700px){
+    .step{grid-template-columns:1fr 112px}
+    .step.flip{grid-template-columns:112px 1fr}
+    .step .art{width:100%}
+  }
+  @media(min-width:700px){
+    .step{grid-template-columns:1fr 188px;gap:22px}
+    .step.flip{grid-template-columns:188px 1fr}
+  }
+  @media (min-width:700px) and (max-height:940px){
+    .step{grid-template-columns:1fr 150px;gap:16px}
+    .step.flip{grid-template-columns:150px 1fr}
+    .step .art{width:100%}
+    .step + .step{margin-top:6px}
+  }
+  html.start-short .step{grid-template-columns:1fr 112px}
+  html.start-short .step.flip{grid-template-columns:112px 1fr}
+  html.start-short .step .art{width:100%}
+
+  /* v11: keep the sent-card hint and buttons pinned to the bottom of the screen */
+  body.sent{overflow:hidden;height:100dvh;height:100svh}
+  body.sent .app{height:100dvh;height:100svh;min-height:0;padding-bottom:0}
+  body.sent .stage{flex:1 1 auto;min-height:0;overflow:hidden;padding:8px 12px 4px}
+  body.sent .stage-scroll{flex:1 1 auto;min-height:0;width:100%;height:auto;display:flex;
+    align-items:center;justify-content:center;overflow:auto}
+  body.sent #card{width:min(100%,420px);max-height:100%;height:auto}
+  body.sent .view-credit{flex:none;padding:8px 16px 10px}
+  body.sent .viewer{position:relative;flex:none;width:100%;max-width:none;margin:0;
+    border-radius:22px 22px 0 0}
+  @media(min-width:820px){
+    body.sent .viewer{border-radius:22px 22px 0 0;max-width:none;margin:0}
+  }
 </style>
 </head>
 <body>
@@ -344,7 +384,7 @@
 
   <main class="stage">
     <div class="stage-scroll" id="stageScroll">
-      <svg id="card" viewBox="0 0 400 580" xmlns="http://www.w3.org/2000/svg" aria-label="Your Christmas card"></svg>
+      <svg id="card" viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" aria-label="Your Christmas card"></svg>
     </div>
     <p class="credit view-credit" id="viewCredit">Designed by <a href="http://instagram.com/chillinestudio" target="_blank" rel="noopener">Chilline Studio</a></p>
   </main>
@@ -724,7 +764,7 @@ function clean(d){
   if(!d || typeof d!=='object') return null;
   return {
     th:int(d.th,THEMES.length-1), tr:int(d.tr,TREES.length-1), tp:int(d.tp,TOPPERS.length-1), sn:d.sn?1:0,
-    o:(Array.isArray(d.o)?d.o:[]).slice(0,30).filter(Array.isArray).map(a=>[int(a[0],ORNAMENTS.length-1),int(a[1],COLORS.length-1),clamp(a[2],30,370),clamp(a[3],90,430)]),
+    o:(Array.isArray(d.o)?d.o:[]).slice(0,30).filter(Array.isArray).map(a=>[int(a[0],ORNAMENTS.length-1),int(a[1],COLORS.length-1),clamp(a[2],30,370),clamp(a[3],ORN_Y_MIN,ORN_Y_MAX)]),
     g:(Array.isArray(d.g)?d.g:[]).slice(0,4).filter(Array.isArray).map(a=>[int(a[0],COLORS.length-1),int(a[1],SURPRISES.length-1),str(a[2],80)]),
     h:str(d.h,22), to:str(d.to,24), m:str(d.m,110), f:str(d.f,24),
     fn:int(d.fn,FONTS.length-1),
@@ -934,8 +974,14 @@ function txt(s,y,size,color,weight=500,maxW=350){
   return `<text x="200" y="${y}" text-anchor="middle" font-family="${cardFontCSS()}" font-weight="${weight}" font-size="${size}" fill="${color}">${esc(s)}</text>`;
 }
 
+/* Instagram feed portrait is 4:5. The card uses a 400×500 canvas and exports at 1080×1350. */
+const CARD_W = 400, CARD_H = 500;
+const ORN_Y_MIN = 86, ORN_Y_MAX = 338;
+const GIFT_Y = 372;
+const MSG_Y = 412;
+const LOVE_Y = 482;
 /* the tree, trunk, star and ground assets share one 3000px canvas, so they are placed by source coordinates */
-const SCENE = {s:0.18, cx:1470, top:558, topY:112};
+const SCENE = {s:0.148, cx:1470, top:558, topY:94};
 function sceneImg(k, color){
   const a = ART[k], S0 = SCENE;
   return artImg(k, 200 + (a.x - S0.cx)*S0.s, S0.topY + (a.y - S0.top)*S0.s, S0.s, color);
@@ -973,7 +1019,7 @@ function giftSVG(g,i,T){
     inner = `<g class="${isNew?'rise':''}"><g transform="translate(0 ${f2(surY)})">${halo}${surArt(g[1],T.ink,T.bg,surSize)}</g></g>${box}
       <g transform="translate(${side*(w/2+15)} ${f2(boxTop - 14)}) rotate(${side*28}) scale(.72)"><g class="${isNew?'lid-pop':''}">${lid}</g></g>`;
   } else inner = box+lid;
-  return `<g class="gift" data-gift="${i}" tabindex="0" role="button" aria-label="${esc(t(open?'openedGift':'openGift',{n:i+1}))}" transform="translate(${x} 455)">
+  return `<g class="gift" data-gift="${i}" tabindex="0" role="button" aria-label="${esc(t(open?'openedGift':'openGift',{n:i+1}))}" transform="translate(${x} ${GIFT_Y})">
     <g class="${open?'':'wiggle'}" style="animation-delay:${i*.5}s">${inner}</g>
     <rect class="hit" x="${f2(-w/2-6)}" y="${f2(lidTop-4)}" width="${f2(w+12)}" height="${f2(-lidTop+8)}" fill="transparent"/></g>`;
 }
@@ -984,14 +1030,14 @@ function snowSVG(T, animate){
   let out='', seed=7;
   const rnd=()=> (seed=(seed*16807)%2147483647)/2147483647;
   for(let i=0;i<55;i++){
-    const x=20+rnd()*360, y=20+rnd()*415, r=1+rnd()*2;
+    const x=20+rnd()*360, y=20+rnd()*340, r=1+rnd()*2;
     if((y<75 && x>60 && x<340)) continue;
     const shape = i%9===0
       ? `<path d="M${x-5} ${y}h10M${x} ${y-5}v10M${x-3.500} ${y-3.500}l7 7M${x+3.500} ${y-3.500}l-7 7" stroke="${T.ink}" stroke-width="1" opacity=".45"/>`
       : `<circle cx="${x}" cy="${y}" r="${r}" fill="${T.ink}" opacity=".3"/>`;
     if(animate){
       const dur = 7+rnd()*6, phase = rnd()*dur;
-      out += `<g><animateTransform attributeName="transform" type="translate" from="0 -30" to="0 620" dur="${dur.toFixed(2)}s" begin="${(-(elapsed+phase)).toFixed(2)}s" repeatCount="indefinite"/><g transform="translate(0 ${(-y).toFixed(1)})">${shape}</g></g>`;
+      out += `<g><animateTransform attributeName="transform" type="translate" from="0 -30" to="0 540" dur="${dur.toFixed(2)}s" begin="${(-(elapsed+phase)).toFixed(2)}s" repeatCount="indefinite"/><g transform="translate(0 ${(-y).toFixed(1)})">${shape}</g></g>`;
     } else out += shape;
   }
   return out;
@@ -999,8 +1045,8 @@ function snowSVG(T, animate){
 
 function cardInner(forExport){
   const T = THEMES[S.th];
-  let s = `<rect width="400" height="580" fill="${T.bg}"/>
-    <rect x="12" y="12" width="376" height="556" rx="10" fill="none" stroke="${T.ink}" stroke-width="1" opacity=".35"/>`;
+  let s = `<rect width="${CARD_W}" height="${CARD_H}" fill="${T.bg}"/>
+    <rect x="12" y="12" width="376" height="476" rx="10" fill="none" stroke="${T.ink}" stroke-width="1" opacity=".35"/>`;
   if(S.sn) s += snowSVG(T, !forExport && !matchMedia('(prefers-reduced-motion: reduce)').matches);
   if(S.to) s += txt(t('dear',{name:S.to}), 38, 19, T.ink);
   s += txt(shownH(), S.to?70:61, 40, T.ink, 700);
@@ -1016,8 +1062,8 @@ function cardInner(forExport){
   const msg = shownM();
   let size=23, lines=wrap(msg,size,340);
   while(lines.length>3 && size>15){ size--; lines=wrap(msg,size,340); }
-  lines.slice(0,4).forEach((l,i)=> s += txt(l, 481+i*size*.98, size, T.ink));
-  if(S.f) s += txt(t('love',{name:S.f}), 559, 19, T.ink, 700);
+  lines.slice(0,4).forEach((l,i)=> s += txt(l, MSG_Y+i*size*.98, size, T.ink));
+  if(S.f) s += txt(t('love',{name:S.f}), LOVE_Y, 19, T.ink, 700);
   return s;
 }
 function render(){
@@ -1083,7 +1129,7 @@ function addOrnament(type){
   let best, bestD=-1;
   // pick the emptiest of a few random spots inside the tree
   for(let k=0;k<12;k++){
-    const y=165+Math.random()*200, half=(y-112)*.34;
+    const y=136+Math.random()*170, half=(y-94)*.34;
     const x=200+(Math.random()*2-1)*half;
     const d=Math.min(999,...S.o.map(o=>Math.hypot(o[2]-x,o[3]-y)));
     if(d>bestD){bestD=d;best=[Math.round(x),Math.round(y)];}
@@ -1142,7 +1188,7 @@ card.addEventListener('pointermove',e=>{
   if(!drag || e.pointerId!==drag.id || pinch) return;
   const [px,py]=point(e), o=S.o[selected];
   o[2]=Math.round(clamp(px+drag.dx,30,370));
-  o[3]=Math.round(clamp(py+drag.dy,90,430));
+  o[3]=Math.round(clamp(py+drag.dy,ORN_Y_MIN,ORN_Y_MAX));
   drag.el.setAttribute('transform',`translate(${o[2]} ${o[3]})`);
 });
 ['pointerup','pointercancel'].forEach(n=>card.addEventListener(n,()=>{ if(drag){ drag=null; save(); } }));
@@ -1157,7 +1203,7 @@ document.addEventListener('keydown',e=>{
   if(g && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); return openGift(+g.dataset.gift); }
   const o=S.o[selected]; if(!o || viewing) return;
   const move={ArrowLeft:[-4,0],ArrowRight:[4,0],ArrowUp:[0,-4],ArrowDown:[0,4]}[e.key];
-  if(move){ e.preventDefault(); o[2]=clamp(o[2]+move[0],30,370); o[3]=clamp(o[3]+move[1],90,430); render(); }
+  if(move){ e.preventDefault(); o[2]=clamp(o[2]+move[0],30,370); o[3]=clamp(o[3]+move[1],ORN_Y_MIN,ORN_Y_MAX); render(); }
   else if(e.key==='Delete'||e.key==='Backspace'){ S.o.splice(selected,1); selected=-1; panel(); render(); }
 });
 
@@ -1290,14 +1336,14 @@ function cardText(){
 }
 async function makePNG(){
   const [css, cjk] = await Promise.all([embeddedFont(), embeddedCJKFont(cardText())]);
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1740" viewBox="0 0 400 580"><style>${css}${cjk}</style>${cardInner(true)}</svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 400 500"><style>${css}${cjk}</style>${cardInner(true)}</svg>`;
   const img = new Image();
   img.src = 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
   await img.decode();
   await new Promise(r=>setTimeout(r,150)); // lets Safari apply the inlined font
   const c = document.createElement('canvas');
-  c.width=1200; c.height=1740;
-  c.getContext('2d').drawImage(img,0,0,1200,1740);
+  c.width=1080; c.height=1350;
+  c.getContext('2d').drawImage(img,0,0,1080,1350);
   return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('empty')),'image/png'));
 }
 function download(blob){
