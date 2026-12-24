@@ -4,9 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f4d5d8">
-<title>Little Line Christmas — make a card</title>
+<title>Christmas Card for you — make a card</title>
 <meta property="og:title" content="A little Christmas card for you 🎄">
 <meta property="og:description" content="Open the gifts to find your surprise.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sandcax.github.io/christmascard/">
+<meta property="og:image" content="https://sandcax.github.io/christmascard/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A Christmas card with a tree and gifts">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sandcax.github.io/christmascard/preview.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,600&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Cedarville+Cursive&family=Gloria+Hallelujah&family=Cutive+Mono&display=swap" rel="stylesheet">
@@ -154,8 +162,12 @@
   body.sent .stage{container-type:normal}
   body.sent .stage{min-height:calc(100svh - 46px)}
   body.sent #card{width:min(100%, 420px)}
-  body.sent .view-credit{padding:28px 16px calc(150px + env(safe-area-inset-bottom))}
-  body.sent .viewer{position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:1040px}
+  body.sent .view-credit{padding:28px 16px 24px}
+  /* v9: the sent screen scrolls as one area, with the Save PNG / Make your own panel in normal flow */
+  body.sent .viewer{position:static;margin:0 auto;max-width:1040px;width:100%}
+  body.sent .app{display:flex;flex-direction:column}
+  body.sent .stage{min-height:0}
+  body.sent .viewer{margin-top:auto}
   body.sent .app{padding-bottom:0}
   h1 .home{font:inherit;color:inherit;padding:2px 0}
   @media(min-width:700px){
@@ -183,6 +195,25 @@
     .below svg{width:58px;height:34px}
     .start .go{margin-top:6px}
     .start .credit{margin-top:0;padding-top:10px}
+  }
+  /* v9: the cream card grows to fill the start screen; button and credit stay at the bottom with a clear gap */
+  .start-inner{height:100dvh}
+  .paperwrap{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+  .paper{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-evenly}
+  .start .credit{margin-top:0}
+  @media (max-width:699px){
+    .start-inner{height:100%;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+    .start .credit{padding-top:22px}
+  }
+  @media (max-width:699px) and (max-height:700px){
+    .start-inner{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+    .start .credit{padding-top:14px}
+  }
+  @media (min-width:700px){
+    .start-inner{height:100dvh}
+  }
+  @media (min-width:700px) and (max-height:940px){
+    .start .credit{padding-top:18px}
   }
   /* ---------- editor UI matched to the starting screen ---------- */
   :root{--ui-brown:#7a5544;--ui-rose:#d9757f;--ui-rose-dark:#b85a66;--ui-paper:#fdf8ee;--ui-line:#7a554455;
@@ -272,12 +303,42 @@
   .btn.copied{animation:copybounce .45s ease-out}
   @keyframes chkpop{from{transform:scale(0) rotate(-40deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
   @keyframes copybounce{0%{transform:scale(1)}40%{transform:scale(1.05)}70%{transform:scale(.98)}100%{transform:scale(1)}}
+
+  /* v10: start screen sized to the visible viewport (set by JS from visualViewport), no fixed bottom reserve */
+  .start{top:var(--start-top,0px);bottom:auto;height:var(--start-vh,100svh)}
+  .start-inner{height:100%;min-height:0;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+  .start-inner > *{flex-shrink:0}
+  .start-inner{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto auto auto;align-content:stretch}
+  .paperwrap{min-height:0;height:100%}
+  .paper{min-height:0;height:100%}
+  @media (max-width:699px){
+    .start-inner{height:100%;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+    .start .credit{padding-top:20px}
+  }
+  @media (max-width:699px) and (max-height:700px){
+    .start-inner{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+    .start .credit{padding-top:14px}
+  }
+
+  /* v10: compact start-screen spacing when the visible viewport is short, even if the layout viewport is taller */
+  html.start-short .start-inner{padding-top:calc(6px + env(safe-area-inset-top));padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+  html.start-short .start-top .brand{font-size:16px}
+  html.start-short .start-tag{font-size:21px;margin:4px 6px 6px 0}
+  html.start-short .paper{padding:14px 24px 12px}
+  html.start-short .step + .step{margin-top:4px}
+  html.start-short .step .art{width:62%}
+  html.start-short .step h2{font-size:25px;margin-bottom:3px}
+  html.start-short .step p{font-size:12px;line-height:1.35}
+  html.start-short .below{height:28px}
+  html.start-short .below svg{width:48px;height:28px}
+  html.start-short .start .go{margin-top:2px;min-height:44px;font-size:24px;padding:8px 30px}
+  html.start-short .start .credit{margin-top:0;padding-top:14px;font-size:13px}
 </style>
 </head>
 <body>
 <div class="app editing" id="app">
   <header>
-    <h1><button type="button" class="home" id="homeBtn" aria-label="Little Line Christmas, back to the start screen">Little Line Christmas</button></h1>
+    <h1><button type="button" class="home" id="homeBtn" aria-label="Christmas Card for you, back to the start screen">Christmas Card for you</button></h1>
     <button class="pill" id="shareBtn"><svg class="sendicon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.5 2.8 2.9 9.9c-.8.3-.8 1.4 0 1.7l7.1 2.6 2.6 7.1c.3.8 1.4.8 1.7 0l7.1-18.6c.3-.7-.2-1.2-.9-.9Z" fill="#fff"/><path d="M10.2 14.1 21.2 3.1" stroke="#c8463d" stroke-width="1.4" stroke-linecap="round"/></svg><span id="shareLabel">Send card</span></button>
   </header>
 
@@ -307,7 +368,7 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><mask id="startTorn" maskUnits="objectBoundingBox" maskContentUnits="objectBoundingBox"><path fill="#fff" d="M0.012,0.020 C0.05,0.006 0.08,0.024 0.12,0.015 S0.18,0.004 0.22,0.017 S0.29,0.026 0.33,0.012 S0.40,0.008 0.44,0.020 S0.50,0.028 0.55,0.014 S0.61,0.005 0.66,0.018 S0.72,0.025 0.77,0.011 S0.84,0.007 0.88,0.019 S0.95,0.026 0.988,0.016 C0.996,0.05 0.984,0.08 0.992,0.12 S0.997,0.18 0.986,0.23 S0.983,0.29 0.994,0.34 S0.998,0.40 0.987,0.45 S0.982,0.51 0.993,0.56 S0.997,0.62 0.986,0.67 S0.984,0.73 0.994,0.78 S0.998,0.84 0.987,0.89 S0.984,0.95 0.990,0.982 C0.95,0.993 0.91,0.978 0.87,0.988 S0.80,0.996 0.76,0.983 S0.69,0.976 0.65,0.989 S0.58,0.995 0.54,0.982 S0.47,0.977 0.43,0.990 S0.36,0.996 0.32,0.984 S0.25,0.976 0.21,0.988 S0.14,0.995 0.10,0.983 S0.04,0.977 0.011,0.986 C0.003,0.95 0.016,0.91 0.007,0.87 S0.002,0.81 0.013,0.76 S0.017,0.70 0.006,0.65 S0.002,0.59 0.013,0.54 S0.018,0.48 0.007,0.43 S0.003,0.37 0.014,0.32 S0.017,0.26 0.006,0.21 S0.003,0.15 0.013,0.10 S0.016,0.05 0.012,0.020 Z"/></mask></defs></svg>
   <div class="start-inner">
     <div class="start-top">
-      <p class="brand">Little Line Christmas</p>
+      <p class="brand">Christmas Card for you</p>
       <p class="season">Merry<br>Christmas</p>
     </div>
     <p class="start-tag">Every little card is <span class="st">&#9733;</span><br>worth celebrating</p>
@@ -341,7 +402,7 @@
     <div class="below" aria-hidden="true">
       <svg style="right:6%;top:6px" width="74" height="44" viewBox="0 0 74 44" id="artBow"></svg>
     </div>
-    <button class="go" id="startBtn">Start decorating</button>
+    <button class="go" id="startBtn">Decorate now</button>
     <p class="credit">Designed by <a href="http://instagram.com/chillinestudio" target="_blank" rel="noopener">Chilline Studio</a></p>
   </div>
 </div>
@@ -361,14 +422,14 @@ const LANGS = [
 ];
 const I18N = {
 en: {
-  docTitle:'Little Line Christmas — make a card', ogTitle:'A little Christmas card for you 🎄', ogDesc:'Open the gifts to find your surprise.',
-  homeAria:'Little Line Christmas, back to the start screen', cardAria:'Your Christmas card', langAria:'Language',
+  docTitle:'Christmas Card for you — make a card', ogTitle:'A little Christmas card for you 🎄', ogDesc:'Open the gifts to find your surprise.',
+  homeAria:'Christmas Card for you, back to the start screen', cardAria:'Your Christmas card', langAria:'Language',
   sendCard:'Send card', passItOn:'Pass it on',
   season:'Merry<br>Christmas', tagline:'Every little card is <span class="st">&#9733;</span><br>worth celebrating',
   steps:[['Decorate','Hang little ornaments, tuck gifts under the tree, and make it your own.'],
          ['Send','Send your card with a link or a picture, ready to be opened.'],
          ['Bless','Inside each gift, a little surprise and a warm wish to keep.']],
-  startBtn:'Start decorating', continueBtn:'Continue your card', credit:'Designed by {studio}',
+  startBtn:'Decorate now', continueBtn:'Continue your card', credit:'Designed by {studio}',
   tabs:['Tree','Decorate','Gifts','Message'],
   paper:'Paper', themes:['Snow','Midnight','Pine','Berry','Blush'], treeStyle:'Tree style', trees:['Classic','Garland','Swirl'],
   snowfall:'Snowfall', off:'Off', on:'On',
@@ -679,6 +740,87 @@ function decode(s){
     const bin = atob(s.replace(/-/g,'+').replace(/_/g,'/'));
     return clean(JSON.parse(new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0)))));
   }catch(e){ return null; }
+}
+
+/* ---------- short share links (v9) ----------
+   New links: #card=2.<base64url compact bytes> or #card=2z.<base64url deflate-raw compact bytes>.
+   Old links (#card=<base64url JSON>) still decode as before. */
+function b64urlFromBytes(bytes){
+  let bin=''; for(let i=0;i<bytes.length;i+=0x2000) bin += String.fromCharCode(...bytes.subarray(i,i+0x2000));
+  return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function bytesFromB64url(s){
+  const bin = atob(s.replace(/-/g,'+').replace(/_/g,'/'));
+  return Uint8Array.from(bin, c=>c.charCodeAt(0));
+}
+function packCard(d){
+  const out=[]; const te=new TextEncoder();
+  const putStr=(v, defs)=>{
+    const t=typeof v==='string'?v:'';
+    if(defs && defs.includes(t.trim()) && t.length<250){ out.push(255); return; }
+    const b=te.encode(t);
+    if(b.length>=255) throw new Error('long');
+    out.push(b.length); for(const x of b) out.push(x);
+  };
+  const u16=v=>{ v=Math.max(0,Math.min(65535,v)); return [v>>8, v&255]; };
+  out.push(2, d.th&255, d.tr&255, d.tp&255, d.sn?1:0, (d.fn|0)&255);
+  const o=Array.isArray(d.o)?d.o:[];
+  out.push(Math.min(o.length,255));
+  for(const a of o){ out.push(a[0]&255, a[1]&255, ...u16(Math.round(a[2])), ...u16(Math.round(a[3]))); }
+  const g=Array.isArray(d.g)?d.g:[];
+  out.push(Math.min(g.length,255));
+  for(const a of g){ out.push(a[0]&255, a[1]&255); putStr(a[2]); }
+  putStr(d.h, DEFAULT_HS); putStr(d.to); putStr(d.m, DEFAULT_MS); putStr(d.f);
+  return Uint8Array.from(out);
+}
+function unpackCard(b){
+  let i=0;
+  const byte=()=>{ if(i>=b.length) throw new Error('short'); return b[i++]; };
+  if(byte()!==2) throw new Error('ver');
+  const d={th:byte(), tr:byte(), tp:byte(), sn:byte(), fn:byte()};
+  const n=byte(); d.o=[];
+  const r16=()=>{ const hi=byte(), lo=byte(); return hi*256+lo; };
+  for(let k=0;k<n;k++){ const t=byte(), c=byte(), x=r16(), y=r16(); d.o.push([t,c,x,y]); }
+  const m=byte(); d.g=[];
+  const td=new TextDecoder();
+  const getStr=(defs)=>{
+    const len=byte();
+    if(len===255){ if(defs) return defs[0]; throw new Error('len'); }
+    if(i+len>b.length) throw new Error('short');
+    const t=td.decode(b.subarray(i,i+len)); i+=len; return t;
+  };
+  for(let k=0;k<m;k++){ const c=byte(), s=byte(); d.g.push([c,s,getStr()]); }
+  d.h=getStr(DEFAULT_HS); d.to=getStr(); d.m=getStr(DEFAULT_MS); d.f=getStr();
+  return clean(d);
+}
+async function pipeBytes(bytes, stream){
+  const out = new Blob([bytes]).stream().pipeThrough(stream);
+  return new Uint8Array(await new Response(out).arrayBuffer());
+}
+async function encodeShort(data){
+  let packed;
+  try{ packed = packCard(data); }catch(e){ return encode(data); }
+  let best = '2.' + b64urlFromBytes(packed);
+  if(typeof CompressionStream==='function'){
+    try{
+      const z = await pipeBytes(packed, new CompressionStream('deflate-raw'));
+      const cand = '2z.' + b64urlFromBytes(z);
+      if(cand.length < best.length) best = cand;
+    }catch(e){}
+  }
+  const legacy = encode(data);
+  return best.length < legacy.length ? best : legacy;
+}
+async function decodeCard(s){
+  try{
+    if(s.startsWith('2z.')){
+      if(typeof DecompressionStream!=='function') return null;
+      const raw = await pipeBytes(bytesFromB64url(s.slice(3)), new DecompressionStream('deflate-raw'));
+      return unpackCard(raw);
+    }
+    if(s.startsWith('2.')) return unpackCard(bytesFromB64url(s.slice(2)));
+  }catch(e){ return null; }
+  return decode(s);
 }
 
 let S, viewing=false, tab=0, pick={color:0}, selected=-1, giftSel=0;
@@ -1171,7 +1313,7 @@ async function savePNG(){
 }
 
 /* ---------- sharing ---------- */
-function cardLink(){ return location.href.split('#')[0]+'#card='+encode(S); }
+async function cardLink(){ return location.href.split('#')[0]+'#card='+await encodeShort(S); }
 async function copy(text){
   try{ await navigator.clipboard.writeText(text); return true; }
   catch(e){
@@ -1179,8 +1321,8 @@ async function copy(text){
     i.select(); return document.execCommand('copy');
   }
 }
-function shareSheet(){
-  const link=cardLink(), online=/^https?:$/.test(location.protocol);
+async function shareSheet(){
+  const link=await cardLink(), online=/^https?:$/.test(location.protocol);
   const msg=t('shareMsg');
   showSheet(`<h2>${t('shareTitle')}</h2>
     <p class="hint">${online?t('shareOnline'):t('shareOffline')}</p>
@@ -1251,9 +1393,10 @@ function buildStartArt(){
 function showStart(show){
   onStart = show;
   $('start').hidden = !show;
+  if(show) fitStartViewport();
   $('app').hidden = show;
   if(show){
-    $('startBtn').textContent = draftAtLoad ? t('continueBtn') : t('startBtn');
+    $('startBtn').textContent = t('startBtn');
     window.scrollTo(0,0);
   }
 }
@@ -1276,7 +1419,7 @@ function applyLang(rerender=true){
     el.querySelector('h2').innerHTML = '<span class="num">'+(i+1)+'.</span> '+esc(h);
     el.querySelector('p').textContent = p;
   });
-  $('startBtn').textContent = draftAtLoad ? t('continueBtn') : t('startBtn');
+  $('startBtn').textContent = t('startBtn');
   document.querySelector('.start .credit').innerHTML = esc(t('credit')).replace('{studio}', '<a href="http://instagram.com/chillinestudio" target="_blank" rel="noopener">Chilline Studio</a>');
   $('viewCredit').innerHTML = esc(t('credit')).replace('{studio}', '<a href="http://instagram.com/chillinestudio" target="_blank" rel="noopener">Chilline Studio</a>');
   $('viewer').querySelector('p strong').textContent = t('viewerHint');
@@ -1338,9 +1481,12 @@ card.addEventListener('pointermove', e=>{
 }, true));
 
 /* ---------- start ---------- */
-function start(){
+let startSeq = 0;
+async function start(){
+  const seq = ++startSeq;
   const m = location.hash.match(/^#card=(.+)$/);
-  const shared = m && decode(m[1]);
+  const shared = m ? await decodeCard(m[1]) : null;
+  if(seq !== startSeq) return;
   viewing = !!shared;
   // a shared link carries the sender's language, so default texts appear as the sender saw them
   LANG = 'en';   // English-only version: no language switch
@@ -1363,6 +1509,25 @@ window.addEventListener('hashchange',()=>start());
 let toEditor = false;
 artReady.then(()=>{   buildStartArt(); start(); loadCardFont(); });
 window.addEventListener('hashchange',()=>loadCardFont());
+
+// v10: fit the start screen to the visible viewport so the button and footer sit just above the browser bar
+function fitStartViewport(){
+  const vv = window.visualViewport;
+  const h = Math.round(vv ? vv.height : window.innerHeight);
+  const top = Math.round(vv ? vv.offsetTop : 0);
+  const root = document.documentElement.style;
+  if(h > 0) root.setProperty('--start-vh', h + 'px');
+  document.documentElement.classList.toggle('start-short', window.innerWidth < 700 && h > 0 && h <= 760);
+  root.setProperty('--start-top', top + 'px');
+}
+fitStartViewport();
+window.addEventListener('resize', fitStartViewport);
+window.addEventListener('orientationchange', fitStartViewport);
+window.addEventListener('pageshow', fitStartViewport);
+if(window.visualViewport){
+  visualViewport.addEventListener('resize', fitStartViewport);
+  visualViewport.addEventListener('scroll', fitStartViewport);
+}
 </script>
 </body>
 </html>
