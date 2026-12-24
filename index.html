@@ -1047,8 +1047,7 @@ function snowSVG(T, animate){
 
 function cardInner(forExport){
   const T = THEMES[S.th];
-  let s = `<rect width="${CARD_W}" height="${CARD_H}" fill="${T.bg}"/>
-    <rect x="12" y="12" width="376" height="476" rx="10" fill="none" stroke="${T.ink}" stroke-width="1" opacity=".35"/>`;
+  let s = `<rect width="${CARD_W}" height="${CARD_H}" fill="${T.bg}"/>`;
   if(S.sn) s += snowSVG(T, !forExport && !matchMedia('(prefers-reduced-motion: reduce)').matches);
   if(S.to) s += txt(t('dear',{name:S.to}), 38, 19, T.ink);
   s += txt(shownH(), S.to?70:61, 40, T.ink, 700);
